@@ -1,15 +1,23 @@
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
-const mongoose = require('mongoose'); // <--- Mongoose ইম্পোর্ট
+const mongoose = require('mongoose');
+
+// রাউটগুলো ইম্পোর্ট করা হলো
+const productRoutes = require('./routes/product');
+const authRoutes = require('./routes/auth');
 
 // কনফিগারেশন
 dotenv.config();
 const app = express();
 
-// মিডলওয়্যার
+// মিডলওয়্যার
 app.use(express.json());
 app.use(cors());
+
+// API রাউটস (Routes)
+app.use('/api/products', productRoutes); // প্রোডাক্টের জন্য
+app.use('/api/auth', authRoutes);        // লগইন ও রেজিস্টারের জন্য
 
 // ডাটাবেস কানেকশন (MongoDB)
 const connectDB = async () => {
@@ -30,6 +38,6 @@ app.get('/', (req, res) => {
 // সার্ভার রান করা (আগে ডাটাবেস কানেক্ট হবে, তারপর সার্ভার)
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-    connectDB(); // <--- এখানে ফাংশন কল করা হলো
+    connectDB(); 
     console.log(`Server is running on port ${PORT}`);
 });

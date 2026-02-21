@@ -12,37 +12,42 @@ const Home = () => {
 
   // ডামি ডাটা (আপনি চাইলে এটা আলাদা ফাইল mockData.js এ রাখতে পারেন)
   const dummyProducts = [
-    {
-      id: 1,
-      image: "https://raw.githubusercontent.com/KaziNizam2002/Project-Image/main/watch.jpg",
-      name: "Luxury Men's Watch",
-      price: 120.00
-    },
-    {
-      id: 2,
-      image: "https://raw.githubusercontent.com/KaziNizam2002/Project-Image/main/headphone.jpg",
-      name: "Wireless Headphones",
-      price: 59.99
-    },
-    {
-      id: 3,
-      image: "https://raw.githubusercontent.com/KaziNizam2002/Project-Image/main/bag.jpg",
-      name: "Fashion Backpack",
-      price: 35.50
-    },
-    {
-        id: 4,
-        image: "https://raw.githubusercontent.com/KaziNizam2002/Project-Image/main/camera.jpg",
-        name: "DSLR Camera 4K",
-        price: 450.00
-      },
-      {
-        id: 5,
-        image: "https://raw.githubusercontent.com/KaziNizam2002/Project-Image/main/shoes.jpg",
-        name: "Running Shoes",
-        price: 80.00
-      },
-  ];
+  {
+    id: 1,
+    image: "https://raw.githubusercontent.com/KaziNizam2002/Project-Image/main/watch.jpg",
+    name: "Luxury Men's Watch",
+    price: 120.00,
+    category: "Watch"
+  },
+  {
+    id: 2,
+    image: "https://raw.githubusercontent.com/KaziNizam2002/Project-Image/main/headphone.jpg",
+    name: "Wireless Headphones",
+    price: 59.99,
+    category: "Electronics"
+  },
+  {
+    id: 3,
+    image: "https://raw.githubusercontent.com/KaziNizam2002/Project-Image/main/bag.jpg",
+    name: "Fashion Backpack",
+    price: 35.50,
+    category: "Bag"
+  },
+  {
+    id: 4,
+    image: "https://raw.githubusercontent.com/KaziNizam2002/Project-Image/main/camera.jpg",
+    name: "DSLR Camera 4K",
+    price: 450.00,
+    category: "Camera"
+  },
+  {
+    id: 5,
+    image: "https://raw.githubusercontent.com/KaziNizam2002/Project-Image/main/shoes.jpg",
+    name: "Running Shoes",
+    price: 80.00,
+    category: "Shoes"
+  }
+];
 
   useEffect(() => {
     // পেজ লোড হলে ডাটা Redux এ পাঠানো হচ্ছে
