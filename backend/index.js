@@ -6,6 +6,7 @@ const mongoose = require('mongoose');
 // রাউটগুলো ইম্পোর্ট করা হলো
 const productRoutes = require('./routes/product');
 const authRoutes = require('./routes/auth');
+const orderRoutes = require('./routes/order');
 
 // কনফিগারেশন
 dotenv.config();
@@ -18,6 +19,7 @@ app.use(cors());
 // API রাউটস (Routes)
 app.use('/api/products', productRoutes); // প্রোডাক্টের জন্য
 app.use('/api/auth', authRoutes);        // লগইন ও রেজিস্টারের জন্য
+app.use('/api/orders', orderRoutes);
 
 // ডাটাবেস কানেকশন (MongoDB)
 const connectDB = async () => {

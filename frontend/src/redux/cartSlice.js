@@ -12,14 +12,17 @@ const cartSlice = createSlice({
     reducers: {
         addToCart(state, action) {
             const newItem = action.payload;
-            const existingItem = state.products.find(item => item.id === newItem.id);
+            // মঙ্গোডিবির _id অথবা সাধারণ id - দুইটাই চেক করা হচ্ছে
+            const itemId = newItem._id || newItem.id; 
+            
+            const existingItem = state.products.find(item => item.id === itemId);
 
             state.totalQuantity++;
             state.totalPrice += newItem.price;
 
             if (!existingItem) {
                 state.products.push({
-                    id: newItem.id,
+                    id: itemId, // এখানে নিশ্চিতভাবে আইডিটি সেভ হচ্ছে
                     name: newItem.name,
                     price: newItem.price,
                     quantity: 1,

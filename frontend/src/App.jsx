@@ -9,6 +9,11 @@ import Register from './pages/Register';
 import ProductDetail from './pages/ProductDetail';
 import { Toaster } from 'react-hot-toast';
 import Shop from './pages/Shop';
+import ProtectedRoute from './components/ProtectedRoute';
+import SellerDashboard from './pages/SellerDashboard';
+import MyOrders from './pages/MyOrders';
+import Invoice from './components/Invoice';
+
 
 function App() {
   return (
@@ -20,11 +25,21 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/cart" element={<Cart />} />
-        <Route path="/checkout" element={<Checkout />} />
+        <Route 
+    path="/checkout" 
+    element={
+        <ProtectedRoute>
+            <Checkout />
+        </ProtectedRoute>
+    } 
+/>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/product/:id" element={<ProductDetail />} />
         <Route path="/shop" element={<Shop />} />
+        <Route path="/dashboard" element={<SellerDashboard />} />
+        <Route path="/my-orders" element={<MyOrders />} />
+        <Route path="/invoice" element={<Invoice />} />
       </Routes>
       <Footer />
     </BrowserRouter>

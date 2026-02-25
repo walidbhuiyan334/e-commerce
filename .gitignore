@@ -1,0 +1,14 @@
+# Ignore Backend Secrets and Modules
+backend/.env
+backend/node_modules/
+
+# Ignore Frontend Modules and Build
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# General ignores
+.DS_Store
+npm-debug.log*
+backend/.env
+node_modules/
